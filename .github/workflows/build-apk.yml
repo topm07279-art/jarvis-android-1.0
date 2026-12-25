@@ -10,8 +10,15 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - run: chmod +x gradlew
-      - env:
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Ensure gradlew exists
+        run: |
+          if [ ! -f ./gradlew ]; then
+            gradle wrapper --gradle-version 8.11.1 --distribution-type bin
+          fi
+          chmod +x gradlew
+      - name: Build Debug APK
+        env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4

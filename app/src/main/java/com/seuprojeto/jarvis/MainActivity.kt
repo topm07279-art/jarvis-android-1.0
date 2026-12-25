@@ -522,7 +522,8 @@ private fun JarvisCoreLogo(active: Boolean, modifier: Modifier = Modifier) {
 
 @Composable
 private fun ChatBubble(message: ChatMessage) {
-    val align = if (message.fromUser) Alignment.End else Alignment.Start
+val align = if (message.fromUser) Alignment.CenterEnd else Alignment.CenterStart
+
     val bg = if (message.fromUser) Color(0xFF1D4ED8) else Color(0xFF111C30)
     val shape = RoundedCornerShape(
         topStart = 16.dp,

@@ -1,6 +1,25 @@
-gradle/wrapper/gradle-wrapper.properties
-​app/build.gradle.kts
-​app/src/main/AndroidManifest.xml
-​app/src/main/java/com/seuprojeto/jarvis/MainActivity.kt
-​app/src/main/java/com/seuprojeto/jarvis/agent/jarvis_voice/JarvisAiClient.kt
-​.github/workflows/build-apk.yml
+name: Build JARVIS Debug APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+      - name: Build Debug APK
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: ./gradlew assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk

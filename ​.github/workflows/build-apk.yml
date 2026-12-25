@@ -1,5 +1,4 @@
 name: Build JARVIS Debug APK
-
 on:
   workflow_dispatch:
 

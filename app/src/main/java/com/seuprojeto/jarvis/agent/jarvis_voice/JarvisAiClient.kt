@@ -12,7 +12,8 @@ import java.net.URL
 
 class JarvisAiClient(
     private val apiKey: String,
-    private val model: String = "gemini-3.5-flash-lite"
+    private val model: String = "gemini-3.5-flash-lite",
+    private val systemInstruction: String = "Você é o JARVIS, um assistente pessoal direto, inteligente e prestativo em português do Brasil. Seja claro, conciso e evite enrolação."
 ) {
     suspend fun ask(prompt: String): String = withContext(Dispatchers.IO) {
         if (apiKey.isBlank()) {
@@ -31,6 +32,15 @@ class JarvisAiClient(
         }
 
         val payload = JSONObject().apply {
+            put(
+                "system_instruction",
+                JSONObject().apply {
+                    put(
+                        "parts",
+                        JSONArray().put(JSONObject().put("text", systemInstruction))
+                    )
+                }
+            )
             put(
                 "contents",
                 JSONArray().put(
@@ -72,7 +82,9 @@ class JarvisAiClient(
                         append(text)
                     }
                 }
-            }.ifBlank { "Sem texto na resposta." }
+            }.ifBlank { "Resposta vazia." }
+        } catch (e: Exception) {
+            "Erro de rede: ${e.message ?: "falha na conexão"}"
         } finally {
             connection.disconnect()
         }

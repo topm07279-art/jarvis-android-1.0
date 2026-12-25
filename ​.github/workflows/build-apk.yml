@@ -1,0 +1,6 @@
+gradle/wrapper/gradle-wrapper.properties
+​app/build.gradle.kts
+​app/src/main/AndroidManifest.xml
+​app/src/main/java/com/seuprojeto/jarvis/MainActivity.kt
+​app/src/main/java/com/seuprojeto/jarvis/agent/jarvis_voice/JarvisAiClient.kt
+​.github/workflows/build-apk.yml

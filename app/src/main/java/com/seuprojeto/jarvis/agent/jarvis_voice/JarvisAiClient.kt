@@ -12,7 +12,7 @@ import java.net.URL
 
 class JarvisAiClient(
     private val apiKey: String,
-    private val model: String = "gemini-2.5-flash"
+    private val model: String = "gemini-3.5-flash-lite"
 ) {
     suspend fun ask(prompt: String): String = withContext(Dispatchers.IO) {
         if (apiKey.isBlank()) {
